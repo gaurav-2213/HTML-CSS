@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css flexbox</title>
+    <style>
+.container{
+    height: 80vh;
+border: 2px solid black;
+display: flex;
+/* justify-content: center; */
+align-items: center;
+/* flex-direction: column; */
+/* flex-wrap: wrap; */
+align-content: center;
+/* flex-flow: row wrap-reverse; */
+gap:  40px 30px;
+}
+/* there is no justify item in css */
+/* flex direction is used for downward  */
+/* flex-flow perperty is used for firstly  direction than where to flex wrap*/
+.item{
+    height: 62px;
+    width: 62px;
+    border: 2px solid blue;
+    margin: 4px;
+    background-color: blueviolet;
+/* flex-grow: 1; */
+/* flex grow is used for all the item are distributed as a same distance in the container or a box */
+}
+.order-1{
+    order:1;
+}
+/* order propert is  used for putting the order value to the last number */
+.order-2{
+    order:2;
+}
+
+.order-3{
+    order:3;
+}
+.item1{
+    /* flex-grow: 3; */
+ flex-shrink:  2;
+/* flex shrink is the ablity to shrink when necessary */
+}
+
+    </style>
+</head>
+<link rel="icon" href="favicon.ico">
+<body>
+    <main>
+        <div class="container">
+            <div class=" item item1">1</div>
+            <div class="item">2</div>  
+            <div class="item order-1">3</div>
+            <div class="item order-2">4</div>
+            <div class="item order-3">5</div>
+            <div class="item">6</div>
+            <div class="item">7</div>
+            <div class="item">8</div>
+            <div class="item">9</div>
+            <div class="item">10</div>
+            <div class="item">11</div>
+            <div class="item">12</div>
+            <div class="item">13</div>
+            <div class="item">14</div>
+            <div class="item">15</div>
+       
+        </div>
+    </main>
+</body>
+</html>

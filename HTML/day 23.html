@@ -1,0 +1,117 @@
+<!-- sizing  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sizing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .box {
+            /* px=pixel used for increase the size of box */
+            box-sizing: border-box;
+            border: 2px solid black;
+            /* width: 122px; */
+            width: 50vw;
+            height: 10vh;
+            /* vw=view port for width is used for showing website in all windows and vh is view port for height */
+            margin: auto;
+            /* margin auto is working when there is a block element . it is not used in inline elemnets */
+            background-color: aqua;
+        }
+
+        .container {
+            /* px=pixel used for increase the size of box */
+            box-sizing: border-box;
+            border: 2px solid black;
+            /* width: 122px; */
+            width: 50vw;
+            /* height: 30vh; */
+            min-height: 80vh;
+            font-size: 12px;
+            /* vw is used for showing website in all windows */
+            margin: 23px auto;
+            /*23px is top bottom margin and auto is left right margin */
+            /* margin auto is working when there is a block element . it is not used in inline elemnets */
+            background-color: aqua;
+        }
+
+        .container p {
+            font-size: 2em;
+            border: 2px solid red;
+            width: 50%;
+        }
+
+        /* em → depends on parent, can grow unpredictably in nested elements
+rem → depends on root (html), predictable and consistent */
+        .myclass {
+            border: 2px solid black;
+            box-sizing: border-box;
+            background-color: red;
+            margin: 23px auto;
+            color: yellow;
+            font-size: 22px;
+            width: 100vmin;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        this is a box
+    </div>
+    <div class="container">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reprehenderit, amet rerum possimus adipisci impedit
+        consectetur officiis repudiandae odio sunt ipsa fugiat vitae laborum provident dolorem praesentium, ex
+        cupiditate dicta nisi at ducimus sapiente repellendus est! At reiciendis iste id aut sapiente quos odit, ut
+        molestias illum inventore aliquam porro, quo quasi eaque? Neque saepe nihil quis.
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, ut dignissimos. Velit nostrum, nihil
+            veritatis ipsum adipisci, temporibus facilis repellendus eligendi voluptates numquam ducimus autem tempore,
+            obcaecati maiores officia. Voluptas veniam fuga numquam dolorem, commodi quidem! Eos optio, ullam deleniti
+            animi suscipit laudantium quas illo. Natus explicabo numquam, unde consectetur sint quaerat libero magni
+            expedita nisi aliquid a ipsa. Quae repellendus aut libero tempora aspernatur in vero deserunt. Deleniti
+            eaque, dolore corrupti id quasi quaerat rem, alias dolorum quibusdam voluptatibus, esse fugiat? Tenetur
+            fugiat quo similique aut, vitae id eaque dolorum quia asperiores corrupti, cumque velit aliquam fuga qui
+            perspiciatis ratione quaerat harum nostrum voluptate! Reiciendis amet culpa in non obcaecati, illo
+            cupiditate eum dolorum quibusdam alias excepturi quaerat error eaque quos ea architecto eveniet, ducimus
+            perferendis ullam. Molestias praesentium amet nam expedita, ipsa repudiandae, assumenda, quaerat ea dicta
+            unde odit autem. Quasi praesentium assumenda dolor. At dicta deserunt ea vel reprehenderit, doloribus porro
+            velit, vero suscipit distinctio quod alias accusantium laborum a perspiciatis odio praesentium dolor animi
+            itaque sapiente rem adipisci ex officiis quos? Tempora laborum eligendi impedit, cupiditate, culpa cum hic
+            vero voluptate, distinctio pariatur quis rem ex nam. Commodi accusantium tenetur, totam vel blanditiis
+            minima amet temporibus quas. Porro nemo dolor nobis odit eveniet sed voluptas dignissimos modi aperiam harum
+            dolore, saepe tenetur quasi possimus sunt aspernatur praesentium provident laudantium eos! Ad, impedit? Ab
+            deserunt assumenda error excepturi nemo sint! Quo nostrum illum iste cumque. Dolore praesentium, voluptatem
+            quam dolorem autem, in possimus nesciunt doloribus commodi nemo quas inventore, doloremque at est ad velit
+            aperiam? Ea iste est unde dolorem quam suscipit labore alias, voluptatum accusamus optio, magni dicta
+            obcaecati quos perferendis sit voluptates perspiciatis expedita quisquam! Tempora iure id dignissimos hic
+            ipsum sit quia! Quaerat mollitia molestias, esse eligendi ullam nisi porro perferendis, corporis blanditiis
+            a, molestiae delectus rerum nulla sed quos ut suscipit impedit vel eius dolores possimus cum ea voluptas
+            ipsum. Ipsum perferendis quis molestiae, excepturi tempore enim esse inventore dicta officia ab et dolores
+            quasi provident eos. Incidunt, quae nihil id eaque nam adipisci accusamus illum corporis odit repellendus
+            sequi exercitationem iste et, dolor minus amet at ipsa hic ad cumque soluta consectetur labore! Animi
+            officia, vitae adipisci delectus at accusantium a? Distinctio molestiae perferendis impedit, labore facilis
+            animi quisquam quasi quia fuga eum illo voluptates ducimus aperiam ipsum minus, porro ab harum adipisci
+            nesciunt soluta necessitatibus sunt iste! Dicta officia tempore, quidem, quaerat rem nam quisquam asperiores
+            corporis voluptas illo quis blanditiis, optio similique! Dolor cum sit numquam, ullam totam atque quis.
+            Ipsum vero modi blanditiis, sapiente exercitationem nobis magni itaque. Laboriosam nostrum ut, nulla in nam
+            expedita rerum iusto minima commodi, cumque esse est sequi libero ex molestias, cum non sapiente nisi
+            veritatis. Voluptas expedita, aspernatur eius numquam cum quidem blanditiis, explicabo voluptatum eum eos
+            asperiores nobis quasi assumenda corrupti facilis necessitatibus aliquam ea. Culpa, ipsum veritatis ab
+            porro, mollitia, veniam officia suscipit perferendis assumenda facilis beatae consequatur obcaecati. Harum
+            hic sit fuga facere sed? Cumque ut asccusamus est voluptas minima!
+            hey this is gaurav
+        </p>
+    </div>
+    <div class="myclass">
+        this is gaurav
+    </div>
+</body>
+
+</html>

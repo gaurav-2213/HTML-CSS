@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css transform</title>
+    <style>
+        .box{
+            height: 50px;
+            width: 50px;
+            background-color: beige;
+            border: 2px solid black;
+                 /* transform: rotate(0.25turn); */
+                 /* transform: rotateZ(20deg); */
+                 /* transform: scale3d(); */
+                 /* transform: skew(35deg ); */
+                 transform: translate(335%) translateX(45%) skew(40deg);
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;  
+        }
+        .container{
+            width: 100vw;
+            height: 80vh;
+            border: 2px solid red;
+            /* transform: rotate(45deg);    */
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+box
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shadows and outlines</title>
+    <style>
+        .box { width: 10 vw;
+            height: 20vw;
+            padding: 33px;
+            overflow: scroll;
+            /* if we use auto = if overflow scroll bar is seen otherwise not seen */
+            white-space: nowrap;
+            border: 3px solid red;
+            text-overflow: ellipsis;
+            /* box-shadow: h-offset v-offset blur spread color inset;
+            h-offset and v-offset  determine the shadows horizontal and vertical position;
+            blur the larger the value the blurrier the shadow;
+            spread expands or shrinks the shadow size: 
+            color define the shadow color: ;
+            inset make the shadow ineer */
+            box-shadow: 15px 14px 15px black;
+        }
+
+        nav ul li {
+            list-style: none;
+            /* list-style: devanagari; */
+            background-color: yellow;
+            list-style-position: inside;
+            border: 2px solid blue;
+            /* list-style-type: "  "; */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        this is a box i love the Lorem ipsum dolor sit, amet consectetur adipisicing elit. Perferendis doloremque
+        eligendi cumque labore delectus repudiandae eum voluptate nulla officiis ullam quibusdam suscipit corporis enim
+        earum magnam odio, error odit. Architecto nemo ducimus magnam tempore neque. Esse laborum qui exercitationem
+        numquam ad in ullam excepturi accusantium?
+    </div>
+    <nav>
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Contact</li>
+        </ul>
+    </nav>
+</body>
+
+</html>

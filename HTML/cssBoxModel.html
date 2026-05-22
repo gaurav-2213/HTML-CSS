@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css box model</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .box{
+            background-color: aqua;
+        }
+        .box1{
+            color: yellow;
+            padding: 10px;
+            margin: 5px;
+            border: 2px solid blue;
+/* Height of content     */       height: 100px; 
+            box-sizing: border-box;
+         /* ye height border or padding donu ki hogi    */
+        }
+        .box2{
+            color: red;
+              padding: 10px;
+            margin: 5px;
+            border: 2px solid blue;
+/* Height of content     */       height: 100px; 
+            box-sizing: border-box;
+        }
+        h1{
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    
+       text-decoration: underline;
+text-align: center;
+color: aqua;
+        }
+        p{
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: 500;
+            text-decoration: underline;
+            text-transform: capitalize;
+    word-break: break-all;
+    
+        }
+    </style>
+</head>
+<body>
+    <h1>font family</h1>
+    <p>this is a video on fonts</p>
+   <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis nesciunt dicta nihil? Laboriosam alias sequi laborum harum nisi dolorum magnam delectus, velit possimus, enim iure sunt cumque commodi quibusdam numquam labore adipisci hic vitae, sapiente non! Ipsa eum necessitatibus ipsum nobis obcaecati. Ducimus illum debitis odit voluptates nesciunt, ad quidem harum saepe magnam dolorem tempora?</p>
+    <div class="box box1">i am a box</div>
+    <div class="box box2">i am another box</div>
+</body>
+</html>

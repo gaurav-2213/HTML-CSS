@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS media Querry</title>
+    <style>
+        body{
+            background-color: grey;}
+            @media only screen and (max-width: 155px) {
+                body{
+                    background-color: blue;
+                }
+                .boxes{
+                    flex-direction: column;
+                }
+                
+            }
+        .boxes{
+            display: flex ;
+        }
+        .boxe{
+            height: 344px;
+            width: 344px;
+            background-color: red;
+            padding: 3px;
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        Hey i am Gaurav
+    </div>
+<div class="boxes">
+    <div class="boxe"></div>
+    <div class="boxe"></div>
+    <div class="boxe"></div>
+    </div>
+</body>
+</html>
