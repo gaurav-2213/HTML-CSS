@@ -8,47 +8,53 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --gold:    #c9a84c;
-    --gold-lt: #e8c97a;
-    --gold-dk: #8a6820;
-    --teal:    #00d4c8;
-    --teal-dk: #009e94;
-    --bg-deep: #07090f;
-    --bg-dark: #0d1117;
-    --bg-card: #111722;
-    --bg-side: #080c14;
-    --border:  rgba(201,168,76,.22);
-    --text-hi: #f0ede6;
-    --text-md: #b0aaa0;
-    --text-lo: #6a6560;
-    --glass:   rgba(201,168,76,.06);
+:root {
+    /* Monochrome base */
+    --gold:    #000000;
+    --gold-lt: #000000;
+    --gold-dk: #000000;
+
+    /* Light-blue highlight color */
+    --teal:    #7ec8ff;
+    --teal-dk: #3aa7ff;
+
+    /* Backgrounds */
+    --bg-deep: #ffffff;
+    --bg-dark: #ffffff;
+    --bg-card: #ffffff;
+    --bg-side: #ffffff;
+
+    /* Borders / glass */
+    --border:  rgba(0,0,0,.18);
+    --glass:   rgba(0,0,0,.03);
+
+    /* Text */
+    --text-hi: #000000;
+    --text-md: #111111;
+    --text-lo: #333333;
+
     --r:       8px;
   }
 
-  html { font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { font-size: 12.3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+
+
 
   body {
     font-family: 'Outfit', sans-serif;
     background: var(--bg-deep);
     color: var(--text-hi);
-    /* width: 210mm; */
-    /* min-height: 297mm; */
     margin: 0 auto;
-    /* position: relative; */
-    /* overflow: hidden; */
+    line-height: 1.25;
   }
+
 
   /* ── BACKGROUND NOISE / GRID ── */
   body::before {
     content: '';
     position: fixed; inset: 0;
-    background-image:
-      linear-gradient(rgba(201,168,76,.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201,168,76,.03) 1px, transparent 1px);
-    background-size: 28px 28px;
-    pointer-events: none;
-    z-index: 0;
+    display: none;
   }
 
   /* ── OUTER WRAPPER ── */
@@ -57,7 +63,8 @@
     z-index: 1;
     display: grid;
     grid-template-columns: 280px 1fr;
-    align-items: stretch;
+    align-items: start;
+
     /* Removed fixed min-height to fit content */
     page-break-inside: avoid;
     break-inside: avoid;
@@ -74,29 +81,21 @@
 
   /* gold diagonal stripe top-left */
   .sidebar::before {
-    content: '';
-    position: absolute;
-    top: -40px; left: -40px;
-    width: 160px; height: 160px;
-    background: conic-gradient(from 135deg, var(--gold-dk), var(--gold), var(--gold-dk));
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-    opacity: .55;
+    display: none;
   }
   .sidebar::after {
-    content: '';
-    position: absolute;
-    bottom: 0; right: 0;
-    width: 120px; height: 120px;
-    background: radial-gradient(circle at 100% 100%, rgba(0,212,200,.15), transparent 70%);
+    display: none;
   }
+
 
   /* Avatar block */
   .avatar-block {
-    padding: 22px 20px 20px;
+    padding: 16px 16px 14px;
     text-align: center;
     border-bottom: 1px solid var(--border);
     position: relative;
   }
+
   .avatar-ring {
     width: 88px; height: 88px;
     border-radius: 50%;
@@ -124,13 +123,15 @@
 }
   .sidebar-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.7rem;
+    font-size: 3.6rem; /* ~34-36px at 9.5px root */
     font-weight: 600;
-    color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    line-height: 1.2;
-    margin-bottom: 3px;
+    color: #000000;
+    text-shadow: none;
+    line-height: 1.15;
+    margin-bottom: 1px;
+    letter-spacing: 0.01em;
   }
+
   .sidebar-title {
     font-size: 0.78rem;
     font-weight: 300;
@@ -141,11 +142,13 @@
 
   /* Sidebar section */
   .s-section {
-    padding: 10px 20px 10px;
+    padding: 8px 18px 8px;
   }
+
   .s-section + .s-section {
-    margin-top: 8px;
+    margin-top: 4px;
   }
+
   .s-label {
     font-size: 0.62rem;
     font-weight: 600;
@@ -177,7 +180,8 @@
     margin-top: 1px;
   }
   .c-icon svg { width: 11px; height: 11px; fill: var(--gold); }
-  .c-text { font-size: 0.75rem; color: var(--text-md); line-height: 1.4; word-break: break-all; }
+  .c-text { font-size: 0.75rem; color: var(--text-md); line-height: 1.25; word-break: break-all; }
+
 
   /* Skills */
   .skill-chip {
@@ -194,8 +198,8 @@
     line-height: 1.5;
   }
   .skill-chip.primary {
-    border-color: rgba(201,168,76,.4);
-    color: var(--gold-lt);
+    border-color: rgba(58,167,255,.45);
+    color: var(--teal);
   }
 
   /* Languages */
@@ -248,17 +252,19 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    min-height: 100%;
+    min-height: auto;
   }
 
+
   /* Top header strip */
-  .main-header {
-    padding: 22px 24px 18px;
-    background: linear-gradient(135deg, #0d1117 0%, #111828 100%);
+.main-header {
+    padding: 14px 16px 12px;
+    background: #ffffff !important;
     border-bottom: 1px solid var(--border);
     position: relative;
     overflow: hidden;
   }
+
   .main-header::before {
     content: '';
     position: absolute;
@@ -292,13 +298,14 @@
 
   .mh-role {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
+    font-size: 2.0rem;
     font-weight: 700;
     color: var(--text-hi);
-    line-height: 1.1;
-    margin-bottom: 6px;
+    line-height: 1.05;
+    margin-bottom: 4px;
   }
-  .mh-role span { color: var(--gold); }
+
+  .mh-role span { color: var(--teal); }
 
   .mh-exp-badge {
     display: inline-flex; align-items: center; gap: 6px;
@@ -307,21 +314,23 @@
     letter-spacing: .08em;
     padding: 4px 12px;
     border-radius: 20px;
-    background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.06));
-    border: 1px solid var(--border);
-    color: var(--gold-lt);
+    background: rgba(126,200,255,.12);
+    border: 1px solid rgba(58,167,255,.35);
+    color: #000000;
     margin-bottom: 10px;
   }
   .mh-exp-badge::before { content: '★'; font-size: 0.65rem; }
 
   /* Summary */
   .summary-box {
-    margin: 16px 24px 0;
-    padding: 12px 14px;
+    margin: 8px 16px 0;
+    padding: 8px 12px;
+
     border-radius: var(--r);
+
     background: var(--glass);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--gold);
+    border-left: 3px solid var(--teal);
     font-size: 0.76rem;
     color: var(--text-md);
     line-height: 1.65;
@@ -329,18 +338,22 @@
 
   /* Main content */
   .main-body {
-    padding: 16px 24px 24px;
+    padding: 8px 16px 12px;
     flex: 1;
   }
 
+
+
   /* Section heading */
-  .m-section { margin-bottom: 16px; }
+  .m-section { margin-bottom: 8px; }
+
   .m-heading {
-    font-size: 0.62rem;
+    font-size: 1.95rem; /* ~18-20px */
     font-weight: 700;
+
     letter-spacing: .2em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: #000000;
     display: flex; align-items: center; gap: 8px;
     margin-bottom: 10px;
     padding-bottom: 6px;
@@ -353,16 +366,18 @@
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .m-heading-icon svg { width: 10px; height: 10px; fill: var(--gold); }
+  .m-heading-icon svg { width: 9px; height: 9px; fill: var(--teal); }
+
 
   /* Experience card */
   .exp-card {
     display: grid;
     grid-template-columns: 12px 1fr;
     gap: 0 10px;
-    margin-bottom: 11px;
+    margin-bottom: 8px;
     position: relative;
   }
+
   .exp-timeline {
     display: flex;
     flex-direction: column;
@@ -389,18 +404,24 @@
     min-height: 14px;
   }
   .exp-content {
-    padding-bottom: 8px;
+    padding-bottom: 5px;
   }
+
   .exp-top {
     display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
     flex-wrap: wrap;
   }
-  .exp-role { font-size: 0.82rem; font-weight: 600; color: var(--text-hi); line-height: 1.3; }
-  .exp-company { font-size: 0.73rem; color: var(--gold); font-weight: 500; }
+
+  .exp-role { font-size: 0.82rem; font-weight: 600; color: var(--text-hi); line-height: 1.2; }
+  .exp-company { font-size: 0.73rem; color: var(--gold); font-weight: 500; line-height: 1.2; }
+
+
   .exp-date {
     font-size: 0.65rem;
     color: var(--text-lo);
+    line-height: 1.2;
+
     white-space: nowrap;
     padding: 2px 7px;
     border-radius: 3px;
@@ -412,18 +433,20 @@
     letter-spacing: .02em;
   }
   .exp-bullet {
-    margin-top: 4px;
+    margin-top: 2px;
     padding-left: 0;
     list-style: none;
   }
+
   .exp-bullet li {
     font-size: 0.71rem;
     color: var(--text-md);
-    line-height: 1.5;
+    line-height: 1.25;
     padding-left: 10px;
     position: relative;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
+
   .exp-bullet li::before {
     content: '▸';
     position: absolute; left: 0;
@@ -450,8 +473,9 @@
 
   /* QR / decorative bottom strip */
   .footer-strip {
-    margin: 0 24px 24px;
-    padding: 10px 14px;
+    margin: 0 16px 16px;
+    padding: 8px 12px;
+
     border-radius: var(--r);
     background: linear-gradient(135deg, rgba(201,168,76,.08), rgba(0,212,200,.05));
     border: 1px solid var(--border);
@@ -461,7 +485,8 @@
   .footer-declare {
     font-size: 0.65rem;
     color: var(--text-lo);
-    line-height: 1.5;
+    line-height: 1.25;
+
     font-style: italic;
   }
   .footer-sig {
@@ -493,17 +518,23 @@
   }
 
   /* PDF SETTINGS */
+  /* Lock the physical page to A4 and keep margins consistent for print */
   @page {
-    /* Removed fixed A4 size to fit content */
-    margin: 0;
+    size: A4;
+    margin: 9mm 10mm; /* top/bottom right/left */
   }
 
   @media print {
+
     html {
-      font-size: 8.5px;
+      /* slightly larger so text remains readable after print scaling */
+      font-size: 11.2px;
       -webkit-print-color-adjust: exact;
+
+
       print-color-adjust: exact;
     }
+
 
     body {
       /* Removed fixed width and height to fit content */
@@ -512,18 +543,26 @@
     }
 
     .page {
-      /* Removed fixed width and height to fit content */
+      /* A4 canvas: force content to fit without stretching leaving blank bottom space */
       max-width: none;
+      width: 210mm;
+      height: 297mm;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
       grid-template-columns: 280px 1fr;
+      align-items: start;
     }
+
 
     .sidebar,
     .main {
       page-break-inside: avoid !important;
       break-inside: avoid !important;
+      /* prevent stretching to full page height */
+      height: auto;
+      align-self: start;
     }
+
 
     /* Prevent breaks within sections */
     .s-section,
@@ -540,7 +579,9 @@
     /* Preserve original dark theme text colors for print */
     body, .page, .sidebar, .main {
       color: var(--text-hi) !important;
+      box-sizing: border-box;
     }
+
 
     .sidebar-name,
     .mh-eyebrow,
@@ -563,7 +604,7 @@
     }
 
     .main-header {
-      background: linear-gradient(135deg, #0d1117 0%, #111828 100%) !important;
+      background: #ffffff !important;
     }
 
     /* Hide decorative elements that might not print well */
@@ -741,9 +782,9 @@
             <div class="exp-line"></div>
           </div>
           <div class="exp-content">
-            <div class="exp-top">
+<div class="exp-top">
               <div>
-                <div class="exp-role">Senior Supervisor – Housekeeping </span></div>
+                <div class="exp-role">Senior Supervisor – Housekeeping</div>
                 <div class="exp-company">Jaypee Greens Golf &amp; Spa Resort, Greater Noida</div>
               </div>
               <div class="exp-date">Jul 2024 – Present</div>
@@ -877,4 +918,6 @@
 
 </div><!-- /page -->
 </body>
+
 </html>
+
